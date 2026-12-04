@@ -1,6 +1,6 @@
 {
   "name": "futu-mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Futu MCP plugin — 行情报价、选股筛选、新闻资讯、账户查询与模拟交易（不支持真实交易）",
   "author": {
     "name": "Futu",

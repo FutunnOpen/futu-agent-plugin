@@ -3,7 +3,7 @@
   "mcpServers": {
     "futu-mcp": {
       "type": "streamable-http",
-      "url": "https://mcp.futunn.com/mcp"
+      "url": "https://mcp.futunn.com/partner/mcp"
     }
   }
 }
