@@ -66,7 +66,7 @@ futu-agent-plugin/
 所有平台连接同一远程 MCP 服务：
 
 ```
-https://mcp.futunn.com/mcp
+https://mcp.futunn.com/partner/mcp
 ```
 
 协议：Streamable HTTP（Claude Code / Cursor）/ HTTP（Codex）
@@ -150,7 +150,7 @@ codex plugin marketplace add FutunnOpen/futu-agent-plugin
 1. IDE/CLI 启动时扫描对应的 marketplace 或 plugin manifest
 2. 发现 futu-mcp 插件，通过 git 拉取 `https://github.com/FutunnOpen/futu-agent-plugin.git`
 3. 用户在插件目录里看到它，可以安装/启用
-4. 安装后加载 MCP 配置，连接 `https://mcp.futunn.com/mcp`，加载 skills
+4. 安装后加载 MCP 配置，连接 `https://mcp.futunn.com/partner/mcp`，加载 skills
 
 ## Marketplace 配置说明
 
