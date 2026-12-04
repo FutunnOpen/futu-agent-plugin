@@ -1,6 +1,6 @@
 # Futu MCP Plugin
 
-富途行情、选股、新闻、交易一站式 MCP 插件。兼容 **Claude Code**、**Cursor**、**Codex**、**Agent Plugins** 四种格式。
+富途行情、选股、新闻、交易一站式 MCP 插件。兼容 **Grok Build**、**Claude Code**、**Cursor**、**Codex**、**Agent Plugins**。
 
 ## 目录结构
 
@@ -54,12 +54,13 @@ futu-agent-plugin/
 
 | 平台 | 识别方式 | MCP 配置 | Marketplace |
 |------|----------|----------|-------------|
+| **Grok Build** | 根目录 `plugin.json` | `.mcp.json` | xAI Plugin Marketplace（审核通过后） |
 | **Claude Code** | `.claude-plugin/plugin.json` | `.mcp.json` | `.claude-plugin/marketplace.json` |
 | **Cursor** | `.cursor-plugin/plugin.json` | `mcp.json` | `.cursor-plugin/marketplace.json` |
 | **Codex** | `.codex-plugin/plugin.json` | `.mcp.json` | `.agents/plugins/marketplace.json` |
 | **Agent Plugins** | 根目录 `plugin.json` | `mcp.json` | — |
 
-四种格式各自读取自己的 manifest 和 MCP 配置，互不冲突。Skills 目录 (`skills/`) 是共享的，格式完全一致。
+各平台各自读取自己的 manifest 和 MCP 配置，互不冲突。Skills 目录 (`skills/`) 是共享的，格式完全一致。
 
 ## MCP Server
 
@@ -69,9 +70,34 @@ futu-agent-plugin/
 https://mcp.futunn.com/partner/mcp
 ```
 
-协议：Streamable HTTP（Claude Code / Cursor）/ HTTP（Codex）
+协议：Streamable HTTP（部分客户端显示为 HTTP）
+
+## 认证、权限与网络访问
+
+托管 MCP 服务使用带 PKCE 的 OAuth 授权码流程。用户在富途页面完成登录，并为自己有资格的账户授权。密码和 MFA 验证码只在富途页面输入；本仓库不包含用户凭证、API Key、OAuth token、可执行文件、安装脚本或生命周期钩子。MCP 客户端按该客户端自己的凭证存储策略保存 OAuth token。
+
+运行时网络端点：
+
+- `https://mcp.futunn.com/partner/mcp` — MCP 请求，以及 OAuth protected-resource 发现
+- `https://webapi.futunn.com/oauth2/*` — OAuth 客户端注册、授权、换 token、撤销
+- `https://passport.futunn.com` — 富途登录与 MFA
+- `https://open.futunn.com` — 产品文档与账户授权页面
+
+服务声明的权限包括行情读写、交易读写，以及账户范围权限。授权页展示的权限才是某次客户端会话实际申请的访问范围。如果申请的权限超出打算使用的范围，不要继续授权。
+
+根据所用工具，请求中可能包含证券代码和查询参数，或账户标识、资金、持仓、订单和成交记录。这些数据会发送到富途托管的 MCP 服务以完成用户请求，不会写入本仓库。
+
+## 交易安全与可用性
+
+本插件包含模拟交易；对符合条件的用户，也包含真实资金的下单、改单、撤单和确认。交易可能导致资金损失，不构成投资建议。产品、行情和交易是否可用，取决于地区、账户资格、订阅，以及用户授予的 OAuth 权限。
+
+每次交易操作前，agent 指令都要求先确认所选账户是真实还是模拟，展示完整订单详情，并取得用户新的明确确认。不能复用笼统、历史或推断出来的确认。当服务端返回 `need_order_confirm=true` 时，该操作在生效前还需要一次额外的风控确认。账户权限和风控仍由服务端负责强制执行。
 
 ## 安装方式
+
+### Grok Build
+
+市场审核通过后，在 Grok Build 中打开 `/marketplace` 并安装 `futu-mcp`。如需用本地检出目录测试，以 `--plugin-dir /path/to/futu-agent-plugin` 启动 Grok Build。
 
 ### Claude Code
 
