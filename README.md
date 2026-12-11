@@ -1,6 +1,6 @@
 # Futu MCP Plugin
 
-富途行情、选股、新闻、交易一站式 MCP 插件。兼容 **Grok Build**、**Claude Code**、**Cursor**、**Codex**、**Agent Plugins**。
+富途行情、选股、新闻、交易一站式 MCP 插件。提供 **Grok Build**、**Claude Code**、**Cursor**、**Codex**、**Antigravity**、**Agent Plugins** 的插件配置。
 
 ## 目录结构
 
@@ -9,6 +9,9 @@ futu-agent-plugin/
 ├── plugin.json                    # Agent Plugins 开放标准 manifest
 ├── mcp.json                       # Cursor 格式 MCP 配置
 ├── .mcp.json                      # Codex / Claude Code 格式 MCP 配置
+├── mcp_config.json                # Antigravity MCP 配置
+├── .antigravity-plugin/
+│   └── plugin.json                # Antigravity 插件 manifest
 ├── .claude-plugin/
 │   ├── plugin.json                # Claude Code 插件 manifest
 │   └── marketplace.json           # Claude Code marketplace 注册
@@ -58,6 +61,7 @@ futu-agent-plugin/
 | **Claude Code** | `.claude-plugin/plugin.json` | `.mcp.json` | `.claude-plugin/marketplace.json` |
 | **Cursor** | `.cursor-plugin/plugin.json` | `mcp.json` | `.cursor-plugin/marketplace.json` |
 | **Codex** | `.codex-plugin/plugin.json` | `.mcp.json` | `.agents/plugins/marketplace.json` |
+| **Antigravity** | `.antigravity-plugin/plugin.json` | `mcp_config.json` | 待提交审核 |
 | **Agent Plugins** | 根目录 `plugin.json` | `mcp.json` | — |
 
 各平台各自读取自己的 manifest 和 MCP 配置，互不冲突。Skills 目录 (`skills/`) 是共享的，格式完全一致。
@@ -120,6 +124,20 @@ Cursor 自动读取 `.cursor-plugin/marketplace.json`。
 ```bash
 codex plugin marketplace add FutunnOpen/futu-agent-plugin
 ```
+
+### Antigravity
+
+在仓库根目录校验并安装本地插件：
+
+```bash
+agy plugin validate .
+agy plugin install .
+agy plugin list --json
+```
+
+也可通过 `agy plugin install https://github.com/FutunnOpen/futu-agent-plugin` 从已发布的仓库安装。多平台仓库中，校验时对其他平台配置和根目录 `plugin.json` 的忽略或遮蔽警告属于预期。安装后需在 Antigravity 中完成富途 OAuth 授权；授权和 MCP 连接仍需实际联调验证。
+
+如果富途 OAuth 服务限制动态客户端注册的回调地址，需要确认已允许本地客户端的 `https://antigravity.google/oauth-callback`；使用 Remote Agents 时还需要允许 `https://antigravity.google.com/oauth/callback`。若动态客户端注册不可用，则需配置预注册客户端，切勿将客户端密钥提交到仓库。
 
 ### Agent Plugins
 

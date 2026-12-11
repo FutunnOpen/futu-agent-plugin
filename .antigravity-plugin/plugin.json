@@ -1,0 +1,21 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "futu-mcp",
+  "displayName": "Futu",
+  "version": "1.0.1",
+  "description": "富途行情、选股、新闻、账户与交易 MCP 插件，支持多市场行情查询和模拟及真实交易。",
+  "logo": "assets/futu.png",
+  "suggestedPrompts": [
+    "帮我查一下腾讯最新的股价和K线走势",
+    "筛选一下港股中PE低于15、ROE大于15%的股票",
+    "查看我的持仓和今日盈亏"
+  ],
+  "author": {
+    "name": "Futu",
+    "url": "https://www.futunn.com"
+  },
+  "homepage": "https://open.futunn.com",
+  "repository": "https://github.com/FutunnOpen/futu-agent-plugin",
+  "license": "MIT",
+  "keywords": ["futu", "stock", "trading", "quote", "finance", "mcp", "hongkong", "us-stock"]
+}
