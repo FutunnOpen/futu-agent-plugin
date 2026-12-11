@@ -3,7 +3,7 @@
   "name": "futu-mcp",
   "displayName": "Futu",
   "version": "1.0.1",
-  "description": "富途行情、选股、新闻、账户与交易 MCP 插件，支持多市场行情查询和模拟及真实交易。",
+  "description": "富途行情、选股、新闻研究与账户查询 MCP 插件；不支持交易操作。",
   "logo": "assets/futu.png",
   "suggestedPrompts": [
     "帮我查一下腾讯最新的股价和K线走势",
@@ -17,5 +17,5 @@
   "homepage": "https://open.futunn.com",
   "repository": "https://github.com/FutunnOpen/futu-agent-plugin",
   "license": "MIT",
-  "keywords": ["futu", "stock", "trading", "quote", "finance", "mcp", "hongkong", "us-stock"]
+  "keywords": ["futu", "stock", "market-data", "quote", "finance", "mcp", "hongkong", "us-stock"]
 }

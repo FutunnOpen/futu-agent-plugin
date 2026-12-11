@@ -12,7 +12,7 @@
         "source": "url",
         "url": "https://github.com/FutunnOpen/futu-agent-plugin.git"
       },
-      "description": "富途行情、选股、新闻、交易一站式 MCP 插件",
+      "description": "富途行情、选股、新闻研究及账户查询 MCP 插件，不支持交易操作",
       "category": "Finance"
     }
   ]

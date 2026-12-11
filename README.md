@@ -1,6 +1,6 @@
 # Futu MCP Plugin
 
-富途行情、选股、新闻、交易一站式 MCP 插件。提供 **Grok Build**、**Claude Code**、**Cursor**、**Codex**、**Antigravity**、**Agent Plugins** 的插件配置。
+富途行情、选股、新闻研究及账户查询 MCP 插件。提供 **Grok Build**、**Claude Code**、**Cursor**、**Codex**、**Antigravity**、**Agent Plugins** 的插件配置；本插件暂不支持交易操作。
 
 ## 目录结构
 
@@ -27,12 +27,14 @@ futu-agent-plugin/
     │   ├── SKILL.md               # 行情：报价/K线/盘口/分时/逐笔/板块/自选
     │   └── reference/
     │       ├── quote-realtime.md   # 实时行情参考
+    │       ├── quote-analysis.md   # 成交量分布/市场宽度等
     │       ├── quote-tick.md       # 逐笔/分时参考
     │       └── quote-watchlist.md  # 自选股/板块参考
     ├── futu-mcp-screen/
     │   ├── SKILL.md               # 筛选：股票/窝轮/期权/IPO
     │   └── reference/
     │       ├── quote-screening.md  # 股票筛选参考
+    │       ├── quote-industrial.md # 产业链及成分股参考
     │       ├── quote-options.md    # 期权筛选参考
     │       └── quote-futures-warrants.md  # 期货/窝轮参考
     ├── futu-mcp-news/
@@ -42,15 +44,14 @@ futu-agent-plugin/
     │       ├── quote-financials.md # 财务报表参考
     │       ├── quote-research.md   # 研报/评级参考
     │       ├── quote-shareholders.md  # 股东持仓参考
+    │       ├── quote-disclosures.md   # 机构/人物披露与异动参考
+    │       ├── quote-derivatives.md   # 期权组合与异动参考
     │       ├── quote-capital.md    # 资金流向参考
     │       ├── quote-corporate-actions.md  # 公司行动参考
     │       └── quote-short-broker.md  # 做空/经纪商参考
     └── futu-mcp-account/
-        ├── SKILL.md               # 交易：真实/模拟 下单/改单/撤单/持仓/资金
-        └── reference/
-            ├── trading-real.md     # 真实交易参考
-            ├── trading-real-order.md  # 真实下单参考
-            └── trading-sim.md     # 模拟交易参考
+        ├── SKILL.md               # 账户、资金、持仓查询及交易限制说明
+        └── reference/account-read.md  # 只读账户查询参数
 ```
 
 ## 兼容说明
@@ -64,7 +65,7 @@ futu-agent-plugin/
 | **Antigravity** | `.antigravity-plugin/plugin.json` | `mcp_config.json` | 待提交审核 |
 | **Agent Plugins** | 根目录 `plugin.json` | `mcp.json` | — |
 
-各平台各自读取自己的 manifest 和 MCP 配置，互不冲突。Skills 目录 (`skills/`) 是共享的，格式完全一致。
+各平台各自读取自己的 manifest 和 MCP 配置，互不冲突。Codex 使用 `skills-codex/`，其中行情、筛选和资讯技能链接到共享的 `skills/`，账户能力说明单独维护。
 
 ## MCP Server
 
@@ -87,15 +88,15 @@ https://mcp.futunn.com/partner/mcp
 - `https://passport.futunn.com` — 富途登录与 MFA
 - `https://open.futunn.com` — 产品文档与账户授权页面
 
-服务声明的权限包括行情读写、交易读写，以及账户范围权限。授权页展示的权限才是某次客户端会话实际申请的访问范围。如果申请的权限超出打算使用的范围，不要继续授权。
+授权页展示的权限才是某次客户端会话实际申请的访问范围。如果申请的权限超出打算使用的范围，不要继续授权。授权范围不代表本插件开放了交易接口。
 
-根据所用工具，请求中可能包含证券代码和查询参数，或账户标识、资金、持仓、订单和成交记录。这些数据会发送到富途托管的 MCP 服务以完成用户请求，不会写入本仓库。
+根据所用工具，请求中可能包含证券代码、自选股、查询参数以及账户、资金和持仓信息。这些数据会发送到富途托管的 MCP 服务以完成用户请求，不会写入本仓库。
 
 ## 交易安全与可用性
 
-本插件包含模拟交易；对符合条件的用户，也包含真实资金的下单、改单、撤单和确认。交易可能导致资金损失，不构成投资建议。产品、行情和交易是否可用，取决于地区、账户资格、订阅，以及用户授予的 OAuth 权限。
+本插件使用的 `/partner/mcp` 支持个人账户查询，但屏蔽交易接口，不支持真实、模拟或加密货币下单、改单、撤单等交易操作。订单、成交和买卖额度等其他交易相关查询以实际暴露的工具和权限为准。公开的机构持仓和内部人交易披露属于研究数据，不是个人账户操作。
 
-每次交易操作前，agent 指令都要求先确认所选账户是真实还是模拟，展示完整订单详情，并取得用户新的明确确认。不能复用笼统、历史或推断出来的确认。当服务端返回 `need_order_confirm=true` 时，该操作在生效前还需要一次额外的风控确认。账户权限和风控仍由服务端负责强制执行。
+如需交易，请自行参考[富途官方 MCP 接入文档](https://open.futunn.com/zh-cn/mcp-docs/quick-start)，安装或配置官方 MCP；实际能力以官方文档及工具列表为准。本插件不会自动更换端点或安装其他 MCP。行情数据可用性取决于地区、订阅及授权权限。
 
 ## 安装方式
 
@@ -152,12 +153,14 @@ agy plugin list --json
 - 分时走势、逐笔成交
 - 市场状态、交易日历
 - 自选股管理、板块成分
+- 成交量分布、市场宽度、相似走势和技术异动
 
 ### 选股筛选 (futu-mcp-screen)
 - 股票多因子筛选（估值/涨跌/财务/技术形态/持仓等 120+ 维度）
 - 窝轮/牛熊证筛选
 - 期权筛选器
-- 港/美/A/新/马 IPO 列表
+- 港/美/A/新/马/日 IPO 列表、港股上市申请
+- 产业链、节点及成分股研究
 
 ### 资讯研究 (futu-mcp-news)
 - 新闻/公告/研报搜索
@@ -168,12 +171,13 @@ agy plugin list --json
 - 股东/机构/内部人持仓
 - 资金流向、做空数据
 - 期权链/波动率/行权概率
+- 人物与机构公开持仓、沪深港通、期权组合报价和异动摘要
 
-### 账户交易 (futu-mcp-account)
-- 真实交易：下单/改单/撤单/风控确认
-- 模拟交易：完整模拟交易链路
-- 账户资金、持仓查询
-- 多市场支持（港/美/A/新/日/加/期货/期权）
+### 账户与交易 (futu-mcp-account)
+- 查询授权账户、资金和持仓等，具体以实际工具和账户权限为准。
+- 本插件不支持真实、模拟或加密货币交易；如需交易，请自行接入官方 MCP。
+
+工具会持续变化；以上能力以当前插件连接实际暴露的工具、参数及行情权限为准。
 
 ## 支持市场
 

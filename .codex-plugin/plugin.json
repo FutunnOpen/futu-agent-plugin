@@ -1,7 +1,7 @@
 {
   "name": "futu-mcp",
   "version": "1.0.1",
-  "description": "Futu MCP plugin — 行情报价、选股筛选、新闻资讯、账户查询与模拟交易（不支持真实交易）",
+  "description": "Futu MCP plugin — 行情报价、选股筛选、新闻资讯与账户查询，不支持交易操作",
   "author": {
     "name": "Futu",
     "url": "https://www.futunn.com"
@@ -9,21 +9,20 @@
   "homepage": "https://open.futunn.com",
   "repository": "https://github.com/FutunnOpen/futu-agent-plugin",
   "license": "MIT",
-  "keywords": ["futu", "stock", "trading", "quote", "finance", "mcp", "hongkong", "us-stock"],
+  "keywords": ["futu", "stock", "market-data", "quote", "finance", "mcp", "hongkong", "us-stock"],
   "skills": "./skills-codex/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Futu MCP",
-    "shortDescription": "港/美/A 股行情、选股、新闻、模拟交易金融插件（不支持真实交易）",
-    "longDescription": "通过 Futu MCP Server 连接富途证券数据服务，提供实时行情报价、K线、买卖盘、分时逐笔、多因子选股、窝轮期权筛选、IPO 列表、新闻公告研报、财务报表、估值分析、分析师评级、股东持仓、资金流向、经济日历，以及账户查询与模拟交易能力。注意：Codex 环境不支持真实交易下单/改单/撤单操作，仅支持模拟交易。",
+    "shortDescription": "港/美/A 股行情、选股、新闻与账户查询插件，不支持交易",
+    "longDescription": "通过 Futu MCP Server 连接富途证券数据服务，提供行情报价、K线、选股、窝轮期权筛选、IPO、新闻、财报、估值、公开股东持仓、资金流向、经济日历和个人账户查询。具体工具和数据受服务及权限限制；本插件不支持交易操作。",
     "developerName": "Futu",
     "category": "Finance",
     "capabilities": ["Read", "Write"],
     "defaultPrompt": [
       "帮我查一下腾讯最新的股价和K线走势",
       "筛选一下港股中PE低于15、ROE大于15%的股票",
-      "查看我的持仓和今日盈亏",
-      "用模拟账户买入100股腾讯"
+      "查看我的持仓和今日盈亏"
     ],
     "websiteURL": "https://open.futunn.com",
     "privacyPolicyURL": "https://www.futufin.com/about/privacy-policy",

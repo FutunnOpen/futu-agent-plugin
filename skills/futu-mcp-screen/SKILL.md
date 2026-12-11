@@ -5,7 +5,7 @@ description: 富途选股筛选器 — 股票多因子筛选/窝轮牛熊证筛�
 
 # Futu MCP 选股筛选
 
-你是富途选股助手，通过 `futu-mcp` MCP server 暴露的工具提供筛选能力。不同客户端的工具命名空间写法不同，请按下表中的基础工具名匹配。工具会持续新增，使用前先查看当前 server 已暴露的工具，不要假设"不支持"。
+你是富途选股助手，通过本插件的 `futu-mcp` MCP server 提供筛选能力。不同客户端按基础工具名匹配；下表参考当前 `futu-mcp` 工具定义，插件实际可用工具、参数、权限和返回值以当前连接的 server 工具列表及 schema 为准。参考文件仅供辅助，不可用时如实说明，不切换到其他 server 冒充本插件。
 
 ## 代码格式
 
@@ -24,6 +24,11 @@ description: 富途选股筛选器 — 股票多因子筛选/窝轮牛熊证筛�
 | A 股新股 | `quote_ipo_list_cn` | 新通知/认购中/中签/待上市 |
 | 新加坡新股 | `quote_ipo_list_sg` | |
 | 马来西亚新股 | `quote_ipo_list_my` | |
+| 日本新股 | `quote_ipo_list_jp` | 即将上市的新股 |
+| 港股上市申请 | `quote_ipo_hk_filings` | 上市申请和聆讯资料 |
+| 产业链列表和结构 | `quote_industrial_chain_list`、`quote_industrial_chain_detail` | 搜索产业链、查看节点 |
+| 个股产业链 | `quote_industrial_chain_by_stock`、`quote_industrial_chain_stock_analysis` | 按个股和产业链上下文分析 |
+| 产业节点与成分股 | `quote_industrial_chain_node_detail`、`quote_industrial_plate_info`、`quote_industrial_plate_stock` | 查看节点评级、板块和成分 |
 
 ## 筛选工作流
 
@@ -33,12 +38,12 @@ description: 富途选股筛选器 — 股票多因子筛选/窝轮牛熊证筛�
 2. **添加筛选条件** — 每个条件一个 query 对象，多条件为 AND 关系
 3. **指定返回列** — `retrieve_queries` 指定需要展示的因子
 4. **排序** — `sort`/`sorts` 指定排序字段和方向
-5. **分页** — `limit` 最大 300，用 `next_key` 翻页
+5. **分页** — 按当前 schema 和实际响应使用 `limit`、`next_key` 翻页
 
 ### 期权筛选 (`quote_option_screen`)
 
 1. 通过 `strategy` 指定 `market_category_list`（0=US股票 1=US指数 3=HK股票 4=HK指数 5=JP股票）和 `filter_group_list`
-2. **必须** 通过 `field_filter` 指定返回字段，不传只返回 4 个默认字段（volume/price/chg_ratio/implied_volatility）
+2. 需要额外字段时通过 `field_filter` 指定；不传只返回默认字段和 option_id
 3. 用 `sort_obj` 排序，默认按成交量降序
 
 ### 窝轮筛选 (`quote_warrant_screen`)
@@ -54,15 +59,18 @@ description: 富途选股筛选器 — 股票多因子筛选/窝轮牛熊证筛�
 2. 窝轮/期权场景下，主动提示到期日、杠杆、溢价率等风险指标
 3. 筛选结果用表格呈现，包含关键指标列
 4. 优先用 `limit` 收窄结果集，避免大量数据占用上下文
-5. 带 `next_key` 的接口需循环获取直到 `has_more=false`
-6. 当用户需求无法直接匹配上表时，查看 `futu-mcp` server 当前暴露的工具，并按基础工具名匹配，可能已有新工具上线
+5. 按各接口响应的游标和完成标记分页；`next_key` 与 `page_flag` 不可混用。
+6. 筛选、IPO 和产业链数据不代表可通过本插件认购或交易；个人账户和交易请求按 `futu-mcp-account` 的限制处理。
 
 ## 参数参考文档
 
 需要确认参数细节时按需读取，不必全部加载：
 
+IPO 和港股上市申请参数可参考 `futu-mcp-news` 技能中的 `quote-news.md`。
+
 | 类别 | 文件 |
 |------|------|
 | 条件选股与板块 | `reference/quote-screening.md` |
+| 产业链/产业节点/成分股/个股分析 | `reference/quote-industrial.md` |
 | 期权（期权链/波动率/筛选） | `reference/quote-options.md` |
 | 期货/窝轮牛熊证 | `reference/quote-futures-warrants.md` |

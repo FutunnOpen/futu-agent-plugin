@@ -80,7 +80,7 @@
 |------|------|------|------|------|
 | symbol | string | 是 | — | 股票代码，如 `HK.00700` |
 | num | int | 否 | 500 | 笔数，范围 1~750 |
-| period | string | 否 | 全部时段 | 时段过滤，可重复传参（如 `?period=BEFORE&period=AFTER`）：NORMAL/BEFORE/AFTER/OVERNIGHT |
+| period | string | 否 | 全部时段 | 时段过滤：NORMAL/BEFORE/AFTER/OVERNIGHT；当前 MCP 每次只接受一个值。需要多个指定时段时分别查询，结果不保证来自同一快照 |
 
 **返回 `data`：**
 

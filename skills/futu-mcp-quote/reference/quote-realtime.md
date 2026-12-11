@@ -281,7 +281,7 @@
 
 ## quote_history_kline — 历史 K 线
 
-获取指定时间范围内的历史 K 线数据，支持向更早数据翻页。优先股/SPAC/可转债/牛熊证返回空列表。
+获取指定日期范围内的历史 K 线数据。当前 MCP 输入只支持日期范围，不支持时间戳游标；优先股/SPAC/可转债/牛熊证返回空列表。
 
 **支持市场前缀：** HK、US、SH、SZ、BJ、SG、CA、AU、FX、JP、CC 等。支持品类：正股、ETF、指数、期货、期权、加密货币。
 
@@ -294,7 +294,7 @@
 | num | int | 否 | 370 | K 线根数，范围 1~370 |
 | ktype | int | 否 | 2 | K 线周期（同 cur_kline 枚举） |
 | autype | int | 否 | 1 | 复权类型：0=不复权 / 1=前复权 / 2=后复权 |
-| extended_time | int | 否 | 0 | 盘前盘后/夜盘开关（同 cur_kline 枚举） |
+| extended_time | int | 否 | 0 | 盘前盘后/夜盘开关（见下方枚举） |
 
 ### ktype 枚举（K 线周期）
 
@@ -312,6 +312,8 @@
 
 ### autype 枚举（复权类型）
 
+`quote_cur_kline` 支持 0–4；`quote_history_kline` 只支持 0–2。
+
 | 值 | 含义 |
 |----|------|
 | 0 | 不复权 |
@@ -325,7 +327,7 @@
 | 值 | 含义 |
 |----|------|
 | 0 | 不含盘前盘后（默认） |
-| 1 | 含盘前盘后（仅美股 1 分钟 K 有效） |
+| 1 | 含盘前盘后：`quote_cur_kline` 仅美股 1 分钟 K 有效；`quote_history_kline` 支持美股分钟 K |
 | 2 | 含夜盘（美股） |
 
 ### 返回 — cur_kline: `data.kline_list[]`
@@ -345,7 +347,7 @@
 | last_close_price | float | 前收盘价 |
 | volume | int | 成交量（股） |
 | turnover | float | 成交额 |
-| turnover_rate | float | 换手率（%）；为 0 时可能省略 |
+| turnover_rate | float | 换手率；注意 K 线与实时报价的数值单位可能不同，按实际响应确认；为 0 时可能省略 |
 | pe | float | 市盈率 |
 | change_rate | float | 涨跌幅（%）= (close - last_close) / last_close × 100 |
 
@@ -355,7 +357,7 @@
 
 | 字段 | 类型 | 说明 |
 |------|------|------|
-| data.next_time | int64 | 下一页起始时间（毫秒时间戳）；翻页时将其转为日期传入 `end` |
+| data.next_time | int64 | 如有返回，为毫秒时间戳；当前 MCP 不提供对应的时间戳游标输入 |
 | data.volume_precision | int | 成交量精度 n；volume 已按 10^n 缩放。正股/ETF/期货/期权通常为 0；加密货币/事件合约可能 >0 |
 
 **`data.kline_list[]` 元素：**
@@ -364,7 +366,7 @@
 |------|------|------|
 | time_key | int64 | K 线时间戳（**毫秒**） |
 | date | int | K 线日期（YYYYMMDD） |
-| time_zone | int | 时区偏移（分钟），如 480=HK，-300=美东夏令 |
+| time_zone | int | 时区偏移（小时），如 8=香港，-5=美东标准时间，-4=美东夏令时间 |
 | open | float | 开盘价 |
 | close | float | 收盘价 |
 | high | float | 最高价 |
@@ -372,7 +374,7 @@
 | last_close | float | 前收盘价 |
 | volume | int | 成交量（股） |
 | turnover | float | 成交额 |
-| turnover_rate | float | 换手率（%） |
+| turnover_rate | float | 换手率；注意 K 线与实时报价的数值单位可能不同，按实际响应确认 |
 | pe_ratio | float | 市盈率 |
 | change_rate | float | 涨跌幅（%） |
 | name | string | 英文名 |
@@ -391,6 +393,8 @@
 | low_price | low |
 | last_close_price | last_close |
 | pe | pe_ratio |
+
+**日期范围查询限制：** `start` 和 `end` 均为包含端点的日期，单次最多返回 370 根。需要更早日期时可按日期拆分区间并按时间戳去重；不要把 `next_time` 或 `pagination.next_page_token` 当作当前 MCP 的输入参数，也不要将毫秒游标截成日期后宣称精确续页。如果单日分钟 K 超过返回上限，日期参数不足以保证取全，应说明数据可能不完整。
 
 ### 错误码
 

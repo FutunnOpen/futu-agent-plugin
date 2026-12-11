@@ -4,14 +4,14 @@
     "name": "Futu"
   },
   "metadata": {
-    "description": "富途 MCP 插件集合 — 行情报价、选股筛选、新闻资讯、账户交易",
+    "description": "富途 MCP 插件集合 — 行情报价、选股筛选、新闻资讯与账户查询",
     "version": "1.0.0"
   },
   "plugins": [
     {
       "name": "futu-mcp",
       "source": "./",
-      "description": "富途行情、选股、新闻、交易一站式 MCP 插件"
+      "description": "富途行情、选股、新闻研究及账户查询 MCP 插件，不支持交易操作"
     }
   ]
 }
