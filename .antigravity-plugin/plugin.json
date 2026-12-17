@@ -3,12 +3,13 @@
   "name": "futu-mcp",
   "displayName": "Futu",
   "version": "1.0.1",
-  "description": "富途行情、选股、新闻研究与账户查询 MCP 插件；不支持交易操作。",
+  "description": "Read-only Futu skills for market data, stock screening, financial news, research, and account information; trading actions are outside their scope.",
   "logo": "assets/futu.png",
   "suggestedPrompts": [
-    "帮我查一下腾讯最新的股价和K线走势",
-    "筛选一下港股中PE低于15、ROE大于15%的股票",
-    "查看我的持仓和今日盈亏"
+    "Using Futu, show the latest Tencent quote and price trend.",
+    "Using Futu, screen Hong Kong stocks with P/E below 15 and ROE above 15%.",
+    "Using Futu, find the latest Tesla news and financial reports.",
+    "Using Futu, show my portfolio holdings and today's profit and loss."
   ],
   "author": {
     "name": "Futu",

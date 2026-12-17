@@ -10,7 +10,7 @@
   "repository": "https://github.com/FutunnOpen/futu-agent-plugin",
   "license": "MIT",
   "keywords": ["futu", "stock", "market-data", "quote", "finance", "mcp", "hongkong", "us-stock"],
-  "skills": "./skills-codex/",
+  "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Futu MCP",

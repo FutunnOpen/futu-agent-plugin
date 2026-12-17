@@ -1,5 +1,54 @@
 # Futu MCP Plugin
 
+[English](#english) | [中文](#中文)
+
+## English
+
+Futu MCP Plugin provides skills for market data, stock screening, news and research, and read-only account queries. The shared skills do not place, modify, or cancel live, simulated, or cryptocurrency trades.
+
+These restrictions are skill instructions, not server-side access controls. The connected MCP server may expose trading tools or request trading permissions; review the available tools, client restrictions, and requested OAuth scopes.
+
+### Features
+
+- **Market data:** quotes, charts, order books, market calendars, and watchlists.
+- **Screening:** stocks, options, warrants, IPOs, and industry chains.
+- **News and research:** news, financial statements, valuations, analyst research, and disclosures.
+- **Accounts:** view authorized accounts, funds, and positions.
+
+Available markets, real-time data, and account information depend on server support and your permissions.
+
+### Install in Antigravity
+
+From a local checkout, validate and install the plugin:
+
+```bash
+agy plugin validate .
+agy plugin install .
+agy plugin list --json
+```
+
+Other clients' root configuration files remain in the repository. Antigravity warns that it ignores or shadows these files; `--strict` treats the warnings as errors.
+
+Alternatively, install from the repository:
+
+```bash
+agy plugin install https://github.com/FutunnOpen/futu-agent-plugin
+```
+
+After installation, complete Futu OAuth authorization in Antigravity. The marketplace submission and publication status is unverified; OAuth and MCP connectivity also require end-to-end validation.
+
+### Connection and Security
+
+The plugin connects to `https://mcp.futunn.com/partner/mcp` over Streamable HTTP and uses OAuth with PKCE. Enter passwords and MFA codes only on Futu's sign-in page. Review the requested scopes and decline excessive permissions; token storage depends on the MCP client.
+
+### Other Platforms
+
+The repository also includes manifests for Grok Build, Claude Code, Cursor, Codex, and Agent Plugins. See the Chinese section for platform-specific installation details.
+
+---
+
+## 中文
+
 富途行情、选股、新闻研究及账户查询 MCP 插件。提供 **Grok Build**、**Claude Code**、**Cursor**、**Codex**、**Antigravity**、**Agent Plugins** 的插件配置；本插件暂不支持交易操作。
 
 ## 目录结构
@@ -62,10 +111,10 @@ futu-agent-plugin/
 | **Claude Code** | `.claude-plugin/plugin.json` | `.mcp.json` | `.claude-plugin/marketplace.json` |
 | **Cursor** | `.cursor-plugin/plugin.json` | `mcp.json` | `.cursor-plugin/marketplace.json` |
 | **Codex** | `.codex-plugin/plugin.json` | `.mcp.json` | `.agents/plugins/marketplace.json` |
-| **Antigravity** | `.antigravity-plugin/plugin.json` | `mcp_config.json` | 待提交审核 |
+| **Antigravity** | `.antigravity-plugin/plugin.json` | `mcp_config.json` | 提供本地安装配置；商店状态待核实 |
 | **Agent Plugins** | 根目录 `plugin.json` | `mcp.json` | — |
 
-各平台各自读取自己的 manifest 和 MCP 配置，互不冲突。Codex 使用 `skills-codex/`，其中行情、筛选和资讯技能链接到共享的 `skills/`，账户能力说明单独维护。
+各平台各自读取自己的 manifest 和 MCP 配置，互不冲突；Codex 和其他客户端共用 `skills/` 中的技能。
 
 ## MCP Server
 
@@ -88,13 +137,13 @@ https://mcp.futunn.com/partner/mcp
 - `https://passport.futunn.com` — 富途登录与 MFA
 - `https://open.futunn.com` — 产品文档与账户授权页面
 
-授权页展示的权限才是某次客户端会话实际申请的访问范围。如果申请的权限超出打算使用的范围，不要继续授权。授权范围不代表本插件开放了交易接口。
+授权页展示的权限才是某次客户端会话实际申请的访问范围。如果申请的权限超出打算使用的范围，不要继续授权。共享技能不执行交易，但服务端实际暴露的工具和客户端限制须另行核实。
 
 根据所用工具，请求中可能包含证券代码、自选股、查询参数以及账户、资金和持仓信息。这些数据会发送到富途托管的 MCP 服务以完成用户请求，不会写入本仓库。
 
 ## 交易安全与可用性
 
-本插件使用的 `/partner/mcp` 支持个人账户查询，但屏蔽交易接口，不支持真实、模拟或加密货币下单、改单、撤单等交易操作。订单、成交和买卖额度等其他交易相关查询以实际暴露的工具和权限为准。公开的机构持仓和内部人交易披露属于研究数据，不是个人账户操作。
+共享技能仅支持账户查询，不执行真实、模拟或加密货币的下单、改单、撤单和交易确认。技能指令不是服务端访问控制：服务端可能暴露交易工具或请求交易写入权限，请检查实际工具列表、客户端限制及授权页面。订单、成交和买卖额度等其他交易相关查询以实际暴露的工具和权限为准。公开的机构持仓和内部人交易披露属于研究数据，不是个人账户操作。
 
 如需交易，请自行参考[富途官方 MCP 接入文档](https://open.futunn.com/zh-cn/mcp-docs/quick-start)，安装或配置官方 MCP；实际能力以官方文档及工具列表为准。本插件不会自动更换端点或安装其他 MCP。行情数据可用性取决于地区、订阅及授权权限。
 
@@ -128,7 +177,7 @@ codex plugin marketplace add FutunnOpen/futu-agent-plugin
 
 ### Antigravity
 
-在仓库根目录校验并安装本地插件：
+在本地检出的仓库中，验证并安装插件：
 
 ```bash
 agy plugin validate .
@@ -136,7 +185,7 @@ agy plugin install .
 agy plugin list --json
 ```
 
-也可通过 `agy plugin install https://github.com/FutunnOpen/futu-agent-plugin` 从已发布的仓库安装。多平台仓库中，校验时对其他平台配置和根目录 `plugin.json` 的忽略或遮蔽警告属于预期。安装后需在 Antigravity 中完成富途 OAuth 授权；授权和 MCP 连接仍需实际联调验证。
+仓库保留其他客户端的根目录配置。Antigravity 会对忽略或遮蔽这些配置发出警告；`--strict` 会将警告视为错误。也可通过 `agy plugin install https://github.com/FutunnOpen/futu-agent-plugin` 从已发布的仓库安装。安装后需在 Antigravity 中完成富途 OAuth 授权；授权和 MCP 连接仍需实际联调验证。
 
 如果富途 OAuth 服务限制动态客户端注册的回调地址，需要确认已允许本地客户端的 `https://antigravity.google/oauth-callback`；使用 Remote Agents 时还需要允许 `https://antigravity.google.com/oauth/callback`。若动态客户端注册不可用，则需配置预注册客户端，切勿将客户端密钥提交到仓库。
 
